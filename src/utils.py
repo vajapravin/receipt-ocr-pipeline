@@ -23,59 +23,108 @@ from .models import LineItem, ReceiptData, SpendSummary
 # ── Category taxonomy ──────────────────────────────────────────────────────────
 # Keys   : category labels (must match CATEGORY_ICONS keys for display)
 # Values : keyword lists — item names are lowercased before matching
+#
+# Order matters: first match wins. More specific categories must come BEFORE
+# broader ones, e.g.:
+#   - "Snacks" before "Spices" so "salt vinegar snack" → Snacks not Spices
+#   - "Bakery" before "Grains" so "loaf" → Bakery not Grains
+#   - "Snacks" before "Produce" so "onion ring" → Snacks not Produce
 
 CATEGORIES: dict[str, list[str]] = {
+    "Health & Fitness": [
+        # Vanilla Whey Protein Powder (receipt 3)
+        "whey", "protein", "supplement", "vitamin", "omega",
+        "protein powder", "pre-workout", "creatine",
+    ],
     "Dairy": [
-        "milk", "cheese", "butter", "cream", "yogurt", "yoghurt",
-        "dairy", "cheddar", "mozzarella", "brie",
+        # Fat Free Natu (Natural yogurt, receipt 3)
+        "milk", "cheese", "butter", "yogurt", "yoghurt",
+        "dairy", "cheddar", "mozzarella", "brie", "natu",
+        "fat free", "fromage",
+    ],
+    "Eggs": [
+        # 15 Free Range Eggs (receipts 3 & 4)
+        "egg", "eggs", "free range",
+    ],
+    "Bakery": [
+        # Medium White Loaf, Soft Medium White Loaf (receipts 2 & 4)
+        # Custard Creams (receipt 2)
+        "loaf", "bread", "roll", "bun", "bagel", "croissant",
+        "muffin", "custard cream", "cake", "pastry", "brioche",
+        "sourdough", "pitta",
     ],
     "Beverages": [
         "juice", "drink", "water", "cola", "coffee", "tea",
         "soda", "lemonade", "squash", "smoothie", "beer", "wine",
     ],
     "Snacks": [
-        "crisp", "snack", "biscuit", "chocolate", "chip",
-        "popcorn", "pretzel", "cracker", "nut", "sweet",
-    ],
-    "Grains & Staples": [
-        "rice", "bread", "pasta", "flour", "oat", "noodle",
-        "cereal", "couscous", "lentil", "bean", "basmati",
-    ],
-    "Produce": [
-        "apple", "banana", "potato", "pear", "plum", "garlic",
-        "onion", "tomato", "carrot", "chilli", "sweet potato",
-        "orange", "grape", "lemon", "broccoli", "spinach",
-        "cucumber", "pepper", "courgette", "avocado", "mango",
-    ],
-    "Spices & Condiments": [
-        "salt", "pepper", "sauce", "spice", "herb", "mustard",
-        "ketchup", "vinegar", "chutney", "relish", "mayo",
+        # Onion Rings (receipt 4) — processed snack, listed before Produce
+        # so "onion ring" matches here, not via "onion" in Produce
+        "onion ring", "crisp", "snack", "biscuit", "chocolate", "chip",
+        "popcorn", "pretzel", "cracker", "ring",
     ],
     "Meat & Fish": [
+        # Chicken Drumsticks (receipts 3 & 4)
         "chicken", "beef", "pork", "lamb", "fish", "salmon",
         "tuna", "prawn", "sausage", "bacon", "turkey", "mince",
+        "drumstick",
+    ],
+    "Produce": [
+        # Red Apples (receipt 3), Vine Tomatoes (receipt 4)
+        # Conference Pears, Plums, Chillies, Sweet Potatoes,
+        # Garlic, Bananas, Potatoes (receipts 5 & 6)
+        "apple", "banana", "potato", "sweet potato", "pear", "plum", "garlic",
+        "onion", "tomato", "carrot", "chilli", "chillies",
+        "orange", "grape", "lemon", "broccoli", "spinach",
+        "cucumber", "pepper", "courgette", "avocado", "mango",
+        "vine", "lettuce", "celery", "leek", "mushroom",
+        "radish", "beetroot", "asparagus", "kale", "ginger",
+    ],
+    "Grains & Staples": [
+        # Simply Long Grain Rice (receipt 3), Granulated Sugar (receipt 4)
+        "long grain rice", "basmati rice", "pasta", "flour", "oat", "noodle", "cereal",
+        "couscous", "lentil", "bean", "long grain",
+        "sugar", "granulated", "caster", "syrup", "honey",
+    ],
+    "Condiments & Spreads": [
+        # Simply Strawberry Jam (receipt 3)
+        # Split from old "Spices & Condiments" — jams/spreads are distinct
+        "jam", "marmalade", "spread", "peanut butter", "nutella",
+        "sauce", "ketchup", "mustard", "mayo", "chutney",
+        "relish", "vinegar", "dressing", "oil", "olive oil",
+    ],
+    "Spices & Herbs": [
+        "salt", "pepper", "spice", "herb", "seasoning",
+        "paprika", "cumin", "turmeric", "oregano", "basil",
+        "chilli flake", "coriander", "thyme", "rosemary",
     ],
     "Frozen": [
         "frozen", "ice cream", "gelato", "sorbet",
     ],
     "Household": [
-        "washing", "detergent", "bleach", "toilet", "tissue",
-        "sponge", "bin", "foil", "wrap", "bag",
+        # Eco Cotton Buds (receipt 3)
+        "cotton bud", "cotton wool", "washing", "detergent",
+        "bleach", "toilet", "tissue", "sponge", "bin", "foil",
+        "bag", "kitchen roll", "cling film", "brush",
     ],
 }
 
 CATEGORY_ICONS: dict[str, str] = {
-    "Dairy"              : "🥛",
-    "Beverages"          : "🧃",
-    "Snacks"             : "🍿",
-    "Grains & Staples"   : "🌾",
-    "Produce"            : "🥦",
-    "Spices & Condiments": "🌶️",
-    "Meat & Fish"        : "🥩",
-    "Frozen"             : "🧊",
-    "Household"          : "🧹",
-    "Discount"           : "🏷️",
-    "Other"              : "📦",
+    "Health & Fitness"    : "💪",
+    "Dairy"               : "🥛",
+    "Eggs"                : "🥚",
+    "Bakery"              : "🍞",
+    "Beverages"           : "🧃",
+    "Snacks"              : "🍿",
+    "Meat & Fish"         : "🥩",
+    "Produce"             : "🥦",
+    "Grains & Staples"    : "🌾",
+    "Condiments & Spreads": "🫙",
+    "Spices & Herbs"      : "🌶️",
+    "Frozen"              : "🧊",
+    "Household"           : "🧹",
+    "Discount"            : "🏷️",
+    "Other"               : "📦",
 }
 
 
