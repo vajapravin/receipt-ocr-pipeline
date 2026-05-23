@@ -105,14 +105,21 @@ print(data.to_json())
 
   ITEM                           CATEGORY         PRICE
   ──────────────────────────────────────────────────────
-  British Whole Milk 4 Pints     🥛Dairy           £1.65
-  Tropical Juice Drink           🧃Beverages        £1.49
-  Salt Vinegar Snack             🍿Snacks           £1.09
-  Basmati Rice 1Kg               🌾Grains & Staples £1.79
-  Sweet Potatoes 1Kg             🥦Produce          £1.19
-  ...
-  Price Cut                      🏷️Discount        -£0.40
+  British Whole Milk 4 Pints   🥛Dairy            £1.65
+  Tropical Juice Drink         🧃Beverages        £1.49
+  Salt Vinegar Snack           🍿Snacks           £1.69
+  Basmati Rice 1Kg             🌾Grains & Stapl   £1.79
+  Sweet Potatoes 1Kg @080761   🍿Snacks           £1.19
+  Chillies 0080632             🥦Produce          £6.79
+  Potatoes 2.5Kg 0083245       🥦Produce          £1.65
+  Plums 0080417                🥦Produce          £1.99
+  Conference Pears 0080272     🥦Produce          £1.49
+  Garlic 0083634               🥦Produce          £6.87
+  Bananas Loose 0080000        🥦Produce          £8.91
+  A A % 11.93                  📦Other            £6.80
+  B 20% 2.58                   📦Other            £6.43
 
+  ──────────────────────────────────────────────────────
   CATEGORY SPEND
   ──────────────────────────────────────────────────────
   🥦Produce             ████████████░░░░░░░░░░░░  £7.81
