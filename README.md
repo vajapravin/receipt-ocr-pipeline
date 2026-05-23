@@ -211,19 +211,23 @@ UK receipts label each item with a VAT rate code. This project captures it as `v
 
 ## Spending Categories
 
-The classifier maps item names to one of these categories via keyword lookup:
+The classifier maps item names to one of these categories via keyword lookup. Categories are checked in order — first match wins, so more specific categories are listed before broader ones to avoid false positives (e.g. `Snacks` before `Produce` so "Onion Rings" → Snacks, not Produce).
 
 | Category | Icon | Example items |
 |---|---|---|
-| Dairy | 🥛 | Milk, Cheese, Butter |
+| Health & Fitness | 💪 | Whey Protein Powder, Supplements |
+| Dairy | 🥛 | Milk, Cheese, Yogurt |
+| Eggs | 🥚 | Free Range Eggs |
+| Bakery | 🍞 | White Loaf, Custard Creams, Croissants |
 | Beverages | 🧃 | Juice, Water, Coffee |
-| Snacks | 🍿 | Crisps, Biscuits, Chocolate |
-| Grains & Staples | 🌾 | Rice, Bread, Pasta |
-| Produce | 🥦 | Fruit, Vegetables |
-| Spices & Condiments | 🌶️ | Salt, Sauce, Mustard |
-| Meat & Fish | 🥩 | Chicken, Salmon, Mince |
+| Snacks | 🍿 | Crisps, Onion Rings, Chocolate |
+| Meat & Fish | 🥩 | Chicken Drumsticks, Salmon, Mince |
+| Produce | 🥦 | Fruit, Vegetables, Potatoes |
+| Grains & Staples | 🌾 | Rice, Pasta, Sugar, Flour |
+| Condiments & Spreads | 🫙 | Jam, Ketchup, Mustard, Mayo |
+| Spices & Herbs | 🌶️ | Salt, Pepper, Paprika, Oregano |
 | Frozen | 🧊 | Ice cream, Frozen meals |
-| Household | 🧹 | Detergent, Bin bags |
+| Household | 🧹 | Cotton Buds, Detergent, Bin bags |
 | Discount | 🏷️ | Price cuts, Savings |
 | Other | 📦 | Anything unmatched |
 
